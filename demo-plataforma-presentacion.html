@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Plataforma Digital de Transporte Hotelero — Piloto Camino Real Polanco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9edf1; --bg2:#dde3ea; --text:#101828; --muted:#5b6b82; --line:rgba(16,24,40,.12);
+  --glass:rgba(255,255,255,.62); --glass2:rgba(255,255,255,.82); --glass-border:rgba(255,255,255,.75);
+  --accent:#9a7b4f; --accent-strong:#7d6236; --navy:#14213d; --navy2:#1e335c; --teal:#1b4f5a;
+  --shadow:0 18px 45px rgba(20,33,61,.14); --radius:22px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a0f1c; --bg2:#111a2e; --text:#eef1f6; --muted:#a8b3c5; --line:rgba(255,255,255,.12);
+    --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.11); --glass-border:rgba(255,255,255,.16);
+    --accent:#c9a86a; --accent-strong:#e2c98f; --navy:#0f1930; --navy2:#1a2b4f; --teal:#7fb3bc;
+    --shadow:0 18px 45px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:radial-gradient(900px 500px at 15% -5%,rgba(201,168,106,.28),transparent 60%),radial-gradient(800px 500px at 95% 10%,rgba(27,79,90,.22),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:36px}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--teal));width:0;z-index:60}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.brand strong{color:var(--text);letter-spacing:.02em;text-transform:none;font-size:.95rem}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);color:var(--text);padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:40px}
+.btn.primary{background:var(--navy);color:#fff;border-color:transparent}
+@media(prefers-color-scheme:dark){.btn.primary{background:var(--accent);color:#14100a}}
+.btn:active{transform:scale(.98)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 60px}
+.hero{padding:44px 0 28px}
+.hero-card{position:relative;overflow:hidden;border-radius:28px;padding:38px 30px;background:linear-gradient(135deg,var(--navy),var(--navy2) 55%,var(--teal));color:#fff;box-shadow:var(--shadow)}
+.hero-card::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 85% 0%,rgba(201,168,106,.45),transparent 60%);pointer-events:none}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:#e2c98f;position:relative;z-index:1}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch;margin:14px 0 14px;position:relative;z-index:1}
+.hero p.lead{max-width:62ch;font-size:1.08rem;color:rgba(255,255,255,.88);position:relative;z-index:1;margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+.pill{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:600}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media(max-width:640px){.hero-stats{grid-template-columns:1fr}}
+.stat{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(16px);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat b{font-family:"Libre Baskerville",serif;font-size:1.5rem;display:block}
+.stat span{color:var(--muted);font-size:.9rem}
+.nav{margin:22px 0 8px}
+.nav-title{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
+.nav-grid{display:flex;flex-wrap:wrap;gap:8px}
+.nav-grid a{text-decoration:none;font-size:.86rem;font-weight:700;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);min-height:40px;display:inline-flex;align-items:center}
+.nav-grid a.active{background:var(--navy);color:#fff;border-color:transparent}
+@media(prefers-color-scheme:dark){.nav-grid a.active{background:var(--accent);color:#14100a}}
+section{scroll-margin-top:110px;margin-top:26px}
+.glass{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+.sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.num{flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--navy);color:#fff;font-family:"Libre Baskerville",serif;font-size:1.15rem}
+@media(prefers-color-scheme:dark){.num{background:rgba(201,168,106,.2);color:var(--accent-strong);border:1px solid var(--line)}}
+.sec-head h2{font-size:clamp(1.45rem,3vw,2rem)}
+.sec-head p{margin:6px 0 0;color:var(--muted);max-width:68ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.mini{background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.mini h3{font-size:1.05rem;margin-bottom:6px;font-family:"Manrope",sans-serif;font-weight:800}
+.mini p,.mini li{color:var(--muted);font-size:.95rem}
+ul.clean{margin:8px 0 0;padding-left:18px}
+ul.clean li{margin:5px 0;color:var(--muted)}
+ul.clean li::marker{color:var(--accent)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;min-height:40px}
+.tab.active{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.tab.active{background:var(--accent);color:#14100a}}
+.panel{display:none}.panel.active{display:block}
+.tablet-visual{border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,var(--glass2),transparent);padding:20px}
+.kbd{display:inline-block;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--glass2);font-size:.82rem;font-weight:700}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow span{background:var(--glass2);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:.88rem;font-weight:700}
+.flow i{color:var(--accent);font-style:normal;font-weight:900}
+.queue{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.queue li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700;font-size:.93rem}
+.badge{font-size:.75rem;font-weight:800;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:rgba(27,79,90,.14);color:var(--teal);white-space:nowrap}
+.badge.gold{background:rgba(154,123,79,.18);color:var(--accent-strong)}
+.badge.grey{background:rgba(120,130,150,.18);color:var(--muted)}
+.demo-box{border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:16px;padding:18px;margin-top:14px;background:color-mix(in srgb,var(--glass) 70%,transparent)}
+.demo-box h3{font-family:"Manrope",sans-serif;font-weight:800;font-size:1rem;margin-bottom:4px}
+.demo-box p{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.wallet{border-radius:20px;padding:22px;color:#fff;background:linear-gradient(135deg,#14213d,#1b4f5a);position:relative;overflow:hidden}
+.wallet::after{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at 90% 0%,rgba(201,168,106,.5),transparent 60%)}
+.wallet>*{position:relative;z-index:1}
+.avatar{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-family:"Libre Baskerville",serif;font-size:1.3rem}
+.qr{width:96px;height:96px;border-radius:12px;background:#fff;display:grid;place-items:center;color:#111;padding:6px;flex:0 0 auto}
+.qr img,.qr canvas,.qr table{width:84px!important;height:84px!important}
+@media(max-width:640px){table{font-size:.82rem;table-layout:fixed;width:100%}th,td{padding:9px 6px;overflow-wrap:break-word}th{letter-spacing:.02em}th:nth-child(1){width:38%}th:nth-child(2){width:32%}th:nth-child(3){width:30%}}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td strong{font-size:1.05rem}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:700px){.calc-out{grid-template-columns:1fr}}
+.calc-out .mini{text-align:center}
+.calc-out b{font-family:"Libre Baskerville",serif;font-size:1.6rem;display:block}
+.timeline{display:grid;gap:0}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px}
+.step-dot{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;position:relative;z-index:1}
+@media(prefers-color-scheme:dark){.step-dot{background:var(--accent);color:#14100a}}
+.step:not(:last-child) .step-body{border-left:2px solid var(--line);margin-left:-37px;padding-left:51px}
+.step-body{padding-bottom:22px}
+.step-body h3{font-family:"Manrope",sans-serif;font-weight:800;font-size:1.02rem}
+.step-body p{color:var(--muted);margin:4px 0 0;font-size:.95rem}
+.note{border-radius:14px;padding:16px 18px;background:color-mix(in srgb,var(--accent) 13%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:.95rem}
+.note strong{color:var(--accent-strong)}
+footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.88rem;padding:10px}
+.stepper-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dotnav{display:flex;gap:6px}
+.dotnav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--glass2);cursor:pointer;font-weight:800;color:var(--text)}
+.dotnav button.active{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.dotnav button.active{background:var(--accent);color:#14100a}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><strong>Camino Real Polanco</strong> &nbsp;·&nbsp; Piloto</div>
+    <div class="top-actions">
+      <button class="btn" id="btnTop" type="button">Ir al inicio</button>
+      <button class="btn primary" id="btnPresent" type="button">Modo presentación</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-card">
+      <div class="eyebrow">Presentación ejecutiva · Demo</div>
+      <h1>Plataforma digital de transporte hotelero</h1>
+      <p class="lead">Una propuesta para ordenar, con un solo sistema, la presencia diaria de los conductores, la asignación de servicios y las reservaciones de transporte — empezando por el piloto en Camino Real Polanco.</p>
+      <div class="hero-meta">
+        <span class="pill">Piloto: Camino Real Polanco</span>
+        <span class="pill">Dirigido a gerencia y conductores</span>
+        <span class="pill">13 secciones</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>3 tablets</b><span>Operando en sitio: punto de transporte, portero y concierge</span></div>
+      <div class="stat"><b>2 listas, un orden</b><span>Presencia diaria y asignación de servicios, sin confusión</span></div>
+      <div class="stat"><b>1 plataforma</b><span>Lista para crecer de un hotel a varios hoteles</span></div>
+    </div>
+    <nav class="nav" aria-label="Índice de secciones">
+      <div class="nav-title">Índice — toque una sección para ir directo</div>
+      <div class="nav-grid" id="navGrid"></div>
+    </nav>
+  </div>
+
+  <!-- 1 -->
+  <section id="s1"><div class="glass">
+    <div class="sec-head"><div class="num">01</div><div><h2>Qué proponemos</h2><p>Digitalizar la operación diaria del transporte en el hotel, con reglas claras y visibles para todos.</p></div></div>
+    <div class="grid3">
+      <div class="mini"><h3>Orden en la operación</h3><p>La llegada, la presencia y los turnos de los conductores se registran en el sistema, no en listas informales. Todos consultan la misma información.</p></div>
+      <div class="mini"><h3>Asignación justa y trazable</h3><p>Cada servicio se ofrece primero al conductor elegible que corresponde por turno. Quien es saltado conserva su lugar. Todo queda registrado.</p></div>
+      <div class="mini"><h3>Reservaciones centralizadas</h3><p>Las solicitudes de concierge, correo y formularios llegan a un solo lugar, con apoyo de inteligencia artificial y autorización humana.</p></div>
+    </div>
+    <div class="flow"><span>Conductor llega</span><i>→</i><span>Escanea su QR</span><i>→</i><span>Entra a la lista</span><i>→</i><span>Recibe servicios por turno</span><i>→</i><span>Servicio registrado</span></div>
+    <p style="color:var(--muted);margin:0">La propuesta no cambia el trabajo de nadie: lo ordena. El conductor sigue conduciendo, el portero sigue recibiendo al huésped y concierge sigue atendiendo reservaciones. La plataforma solo hace visible y justo el orden en que todo sucede.</p>
+  </div></section>
+
+  <!-- 2 -->
+  <section id="s2"><div class="glass">
+    <div class="sec-head"><div class="num">02</div><div><h2>Una plataforma, varios hoteles</h2><p>El sistema nace en un hotel, pero está construido para operar muchos, cada uno con su propia operación.</p></div></div>
+    <div class="grid2">
+      <div class="mini"><h3>Una cabeza central</h3><p>Una sola plataforma controla el conjunto: altas de hoteles, reglas generales, actualizaciones y soporte. Las mejoras se hacen una vez y llegan a todos.</p></div>
+      <div class="mini"><h3>Cada hotel, independiente</h3><p>Cada hotel trabaja en su propio entorno, con sus conductores, coordinadores, reservaciones y reportes. La información de un hotel no se mezcla con la de otro.</p></div>
+    </div>
+    <div class="flow"><span>Plataforma central</span><i>→</i><span>Camino Real Polanco</span><i>+</i><span>Hotel 2</span><i>+</i><span>Hotel 3</span><i>+</i><span>Nuevos hoteles</span></div>
+    <p style="color:var(--muted);margin:0">El piloto se realiza en Camino Real Polanco. Si el modelo funciona — y se medirá en el piloto —, la misma plataforma se incorpora hotel por hotel, sin empezar de cero en cada uno.</p>
+  </div></section>
+
+  <!-- 3 -->
+  <section id="s3"><div class="glass">
+    <div class="sec-head"><div class="num">03</div><div><h2>Cómo funciona en Camino Real</h2><p>Tres tablets en sitio, cada una con una función definida. Toque cada tablet para ver su detalle.</p></div></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="t1" type="button">Tablet 1 · Punto de transporte</button>
+      <button class="tab" data-tab="t2" type="button">Tablet 2 · Portero</button>
+      <button class="tab" data-tab="t3" type="button">Tablet 3 · Concierge</button>
+    </div>
+    <div class="panel active" id="t1"><div class="tablet-visual">
+      <h3 style="font-family:Manrope,sans-serif;font-weight:800">Tablet 1 — Punto de transporte</h3>
+      <p style="color:var(--muted)">Es el registro oficial del día. Aquí nace la lista de presencia.</p>
+      <ul class="clean"><li>Registro por código QR de cada conductor</li><li>Rol y orden de llegada del día</li><li>Entradas y salidas</li><li>Ausencias marcadas por el propio conductor</li><li>Regresos: al volver, el conductor escanea y entra de nuevo al final de la lista</li></ul>
+    </div></div>
+    <div class="panel" id="t2"><div class="tablet-visual">
+      <h3 style="font-family:Manrope,sans-serif;font-weight:800">Tablet 2 — Portero</h3>
+      <p style="color:var(--muted)">Es la asignación de los servicios que surgen en el momento, frente al huésped.</p>
+      <ul class="clean"><li>Servicios inmediatos solicitados en la entrada del hotel</li><li>El portero confirma el servicio en la tablet</li><li>El sistema asigna al primer auto o camioneta elegible, según lo que el huésped necesita</li><li>La alerta llega al conductor que corresponde por turno</li></ul>
+    </div></div>
+    <div class="panel" id="t3"><div class="tablet-visual">
+      <h3 style="font-family:Manrope,sans-serif;font-weight:800">Tablet 3 — Concierge y coordinación</h3>
+      <p style="color:var(--muted)">Es el control de lo programado: lo que se sabe con anticipación.</p>
+      <ul class="clean"><li>Reservaciones de transporte</li><li>Transfers de aeropuerto</li><li>Grupos y servicios especiales</li><li>Vuelos, pasajeros y destinos de cada servicio</li><li>Seguimiento de cada reservación hasta su conclusión</li></ul>
+    </div></div>
+  </div></section>
+
+  <!-- 4 -->
+  <section id="s4"><div class="glass">
+    <div class="sec-head"><div class="num">04</div><div><h2>Una sola lista, dos listas</h2><p>La confusión más común se resuelve separando dos cosas distintas: quién está presente y a quién le toca el siguiente servicio.</p></div></div>
+    <div class="grid2">
+      <div class="mini"><h3>Lista 1 — Presencia diaria por QR</h3>
+        <ul class="clean"><li>El conductor escanea su QR al llegar y entra al final de la lista</li><li>Puede marcarse ausente cuando no está disponible</li><li>Al regresar, escanea de nuevo y entra al final</li><li>Desde su teléfono solo puede consultar la lista: no puede modificarla</li></ul>
+      </div>
+      <div class="mini"><h3>Lista 2 — Asignación de servicios</h3>
+        <ul class="clean"><li>Tiene su propio orden de turnos, distinto al de llegada</li><li>El portero confirma el servicio y el sistema alerta al primer conductor elegible</li><li>Los conductores saltados conservan su turno</li><li>Al aceptar, el conductor queda asignado al servicio</li><li>Un conductor ausente no recibe asignación</li><li>Un conductor en servicio no recibe otro servicio al mismo tiempo</li></ul>
+      </div>
+    </div>
+    <div class="demo-box">
+      <h3>Demo interactiva — Lista de presencia</h3>
+      <p>Pruebe los botones: simulan la llegada por QR, una ausencia y un regreso, tal como ocurriría en el punto de transporte.</p>
+      <ul class="queue" id="queueList"></ul>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn primary" id="btnArrive" type="button">Simular llegada por QR</button>
+        <button class="btn" id="btnAbsent" type="button">Marcar ausente al primero</button>
+        <button class="btn" id="btnReturn" type="button">Simular regreso por QR</button>
+        <button class="btn" id="btnResetQ" type="button">Reiniciar demo</button>
+      </div>
+      <p id="queueMsg" style="margin-top:10px;font-weight:700"></p>
+    </div>
+  </div></section>
+
+  <!-- 5 -->
+  <section id="s5"><div class="glass">
+    <div class="sec-head"><div class="num">05</div><div><h2>Asignación de transfers programados</h2><p>Los transfers de aeropuerto y servicios programados se asignan con anticipación, por turno y con confirmación del conductor.</p></div></div>
+    <div class="tablet-visual" id="transferBox">
+      <h3 style="font-family:Manrope,sans-serif;font-weight:800" id="transferTitle"></h3>
+      <p style="color:var(--muted)" id="transferText"></p>
+      <div class="stepper-controls">
+        <button class="btn" id="btnPrevT" type="button">Anterior</button>
+        <div class="dotnav" id="transferDots"></div>
+        <button class="btn primary" id="btnNextT" type="button">Siguiente paso</button>
+      </div>
+    </div>
+    <div class="note" style="margin-top:14px"><strong>Regla de equidad:</strong> si un conductor no acepta o no responde, el sistema sigue con el siguiente elegible. Nadie pierde su turno por un servicio que no tomó, y todos saben quién lo tomó.</div>
+  </div></section>
+
+  <!-- 6 -->
+  <section id="s6"><div class="glass">
+    <div class="sec-head"><div class="num">06</div><div><h2>Wallet digital del conductor</h2><p>La credencial digital de cada conductor: su identidad, su vehículo y su documentación, siempre a la mano.</p></div></div>
+    <div class="wallet">
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+        <div style="display:flex;gap:16px;align-items:center">
+          <div class="avatar">C</div>
+          <div><div style="font-family:'Libre Baskerville',serif;font-size:1.25rem">Conductor del piloto</div><div style="color:rgba(255,255,255,.8);font-size:.92rem">Camino Real Polanco · Grupo del hotel</div></div>
+        </div>
+        <div><div class="qr" id="qrBox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" width="84" height="84" role="img" aria-label="Código QR del conductor del piloto" style="display:block"><rect width="33" height="33" fill="#fff"/><g fill="#111"><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="19" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="23" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="25" y="4" width="1" height="1"/><rect x="26" y="4" width="1" height="1"/><rect x="27" y="4" width="1" height="1"/><rect x="28" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="17" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="19" y="5" width="1" height="1"/><rect x="22" y="5" width="1" height="1"/><rect x="28" y="5" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="18" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="20" y="7" width="1" height="1"/><rect x="22" y="7" width="1" height="1"/><rect x="24" y="7" width="1" height="1"/><rect x="25" y="7" width="1" height="1"/><rect x="26" y="7" width="1" height="1"/><rect x="28" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="19" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="25" y="8" width="1" height="1"/><rect x="26" y="8" width="1" height="1"/><rect x="28" y="8" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="28" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="25" y="10" width="1" height="1"/><rect x="26" y="10" width="1" height="1"/><rect x="27" y="10" width="1" height="1"/><rect x="28" y="10" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="21" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/><rect x="28" y="12" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="21" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="25" y="13" width="1" height="1"/><rect x="27" y="13" width="1" height="1"/><rect x="28" y="13" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="23" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="27" y="14" width="1" height="1"/><rect x="28" y="14" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="26" y="15" width="1" height="1"/><rect x="28" y="15" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="5" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="22" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="12" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="26" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="22" y="18" width="1" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="26" y="18" width="1" height="1"/><rect x="27" y="18" width="1" height="1"/><rect x="28" y="18" width="1" height="1"/><rect x="4" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="7" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="27" y="19" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="7" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="15" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="23" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="27" y="20" width="1" height="1"/><rect x="28" y="20" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="5" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="7" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="9" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="17" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="25" y="22" width="1" height="1"/><rect x="27" y="22" width="1" height="1"/><rect x="4" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/><rect x="27" y="23" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="7" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="10" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/><rect x="25" y="24" width="1" height="1"/><rect x="26" y="24" width="1" height="1"/><rect x="4" y="25" width="1" height="1"/><rect x="6" y="25" width="1" height="1"/><rect x="7" y="25" width="1" height="1"/><rect x="8" y="25" width="1" height="1"/><rect x="10" y="25" width="1" height="1"/><rect x="12" y="25" width="1" height="1"/><rect x="13" y="25" width="1" height="1"/><rect x="16" y="25" width="1" height="1"/><rect x="17" y="25" width="1" height="1"/><rect x="20" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="28" y="25" width="1" height="1"/><rect x="4" y="26" width="1" height="1"/><rect x="6" y="26" width="1" height="1"/><rect x="7" y="26" width="1" height="1"/><rect x="8" y="26" width="1" height="1"/><rect x="10" y="26" width="1" height="1"/><rect x="13" y="26" width="1" height="1"/><rect x="15" y="26" width="1" height="1"/><rect x="17" y="26" width="1" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="20" y="26" width="1" height="1"/><rect x="21" y="26" width="1" height="1"/><rect x="23" y="26" width="1" height="1"/><rect x="27" y="26" width="1" height="1"/><rect x="28" y="26" width="1" height="1"/><rect x="4" y="27" width="1" height="1"/><rect x="10" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/><rect x="19" y="27" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="22" y="27" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/><rect x="27" y="27" width="1" height="1"/><rect x="4" y="28" width="1" height="1"/><rect x="5" y="28" width="1" height="1"/><rect x="6" y="28" width="1" height="1"/><rect x="7" y="28" width="1" height="1"/><rect x="8" y="28" width="1" height="1"/><rect x="9" y="28" width="1" height="1"/><rect x="10" y="28" width="1" height="1"/><rect x="12" y="28" width="1" height="1"/><rect x="14" y="28" width="1" height="1"/><rect x="15" y="28" width="1" height="1"/><rect x="16" y="28" width="1" height="1"/><rect x="17" y="28" width="1" height="1"/><rect x="19" y="28" width="1" height="1"/><rect x="23" y="28" width="1" height="1"/><rect x="24" y="28" width="1" height="1"/><rect x="27" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/></g></svg></div><div style="text-align:center;font-size:.72rem;color:rgba(255,255,255,.75);margin-top:5px">QR del conductor</div></div>
+      </div>
+    </div>
+    <div class="tabs" style="margin-top:16px">
+      <button class="tab active" data-wtab="w1" type="button">Datos</button>
+      <button class="tab" data-wtab="w2" type="button">Vehículo</button>
+      <button class="tab" data-wtab="w3" type="button">Documentación</button>
+      <button class="tab" data-wtab="w4" type="button">Historial</button>
+    </div>
+    <div class="panel active" id="w1"><div class="mini"><h3>Foto y datos personales</h3><p>Fotografía del conductor, sus datos de identificación, el hotel al que pertenece y el grupo en el que opera dentro del hotel.</p></div></div>
+    <div class="panel" id="w2"><div class="mini"><h3>Vehículo y categoría</h3><p>Marca, modelo, color y placas del vehículo, y su categoría: auto o camioneta. La categoría define para qué servicios es elegible.</p></div></div>
+    <div class="panel" id="w3"><div class="mini"><h3>Documentación y vigencias</h3><p>Los documentos del conductor y del vehículo, con sus fechas de vigencia visibles, para que nada opere vencido sin que nadie lo note.</p></div></div>
+    <div class="panel" id="w4"><div class="mini"><h3>Historial e identidad QR</h3><p>El historial de servicios del conductor y su código QR personal, con el que se registra cada día en el punto de transporte.</p></div></div>
+    <div class="note" style="margin-top:14px"><strong>Control de cambios:</strong> los cambios de vehículo o de categoría no los hace el conductor por su cuenta. Solo los autoriza coordinación.</div>
+  </div></section>
+
+  <!-- 7 -->
+  <section id="s7"><div class="glass">
+    <div class="sec-head"><div class="num">07</div><div><h2>Beneficios para los conductores</h2><p>Lo que el modelo garantiza a cada conductor, derivado directamente de sus reglas de operación.</p></div></div>
+    <div class="grid2">
+      <div class="mini"><h3>Turnos justos y visibles</h3><p>El orden de asignación es el del sistema, visible para todos. Quien es saltado conserva su turno; nadie se adelanta por fuera de la lista.</p></div>
+      <div class="mini"><h3>Sin servicios perdidos por estar ausente un momento</h3><p>Puede marcarse ausente y, al regresar, reincorporarse escaneando su QR. Su ausencia queda registrada, no castigada con desorden.</p></div>
+      <div class="mini"><h3>Sin dobles asignaciones</h3><p>Mientras está en un servicio, el sistema no le asigna otro al mismo tiempo. Y si no puede tomar un transfer, lo rechaza y el turno sigue sin fricción.</p></div>
+      <div class="mini"><h3>Su información en su teléfono</h3><p>Consulta la lista desde su teléfono, recibe alertas de asignación y lleva su wallet digital con su vehículo, documentos e historial.</p></div>
+    </div>
+  </div></section>
+
+  <!-- 8 -->
+  <section id="s8"><div class="glass">
+    <div class="sec-head"><div class="num">08</div><div><h2>Beneficios para la gerencia</h2><p>Lo que el hotel gana en control y claridad con la misma operación de todos los días.</p></div></div>
+    <div class="grid2">
+      <div class="mini"><h3>Visibilidad total de la operación</h3><p>Presencia, ausencias, asignaciones y reservaciones quedan registradas en un solo sistema, consultable en cualquier momento.</p></div>
+      <div class="mini"><h3>Menos conflictos por turnos</h3><p>Las reglas de asignación son automáticas y trazables: cada servicio muestra quién fue alertado, quién aceptó y quién quedó asignado.</p></div>
+      <div class="mini"><h3>Documentación bajo control</h3><p>Las vigencias de conductores y vehículos están en la wallet digital, y los cambios de vehículo o categoría requieren autorización de coordinación.</p></div>
+      <div class="mini"><h3>Un modelo que escala</h3><p>El hotel opera en su entorno independiente, dentro de una plataforma que puede incorporar más hoteles sin cambiar su forma de trabajar.</p></div>
+    </div>
+  </div></section>
+
+  <!-- 9 -->
+  <section id="s9"><div class="glass">
+    <div class="sec-head"><div class="num">09</div><div><h2>Reservaciones e inteligencia artificial</h2><p>Todas las solicitudes llegan a un solo lugar, y la IA ayuda a ordenarlas — sin tomar decisiones sola durante el piloto.</p></div></div>
+    <div class="grid3">
+      <div class="mini"><h3>Centralización</h3><p>La plataforma reúne las solicitudes que llegan por concierge, por correo electrónico y por formularios, en una sola bandeja de reservaciones.</p></div>
+      <div class="mini"><h3>Lectura inteligente</h3><p>La IA lee los datos de vuelos, pasajeros y cambios en las reservaciones, detecta solicitudes duplicadas y avisa al equipo.</p></div>
+      <div class="mini"><h3>Autorización humana</h3><p>Durante el piloto, ninguna modificación o cancelación se ejecuta sola. Un coordinador revisa y autoriza cada cambio.</p></div>
+    </div>
+    <div class="flow"><span>Solicitud: concierge / correo / formulario</span><i>→</i><span>La IA lee y ordena</span><i>→</i><span>Detecta duplicados y cambios</span><i>→</i><span>El coordinador autoriza</span><i>→</i><span>Se asigna el transfer</span></div>
+  </div></section>
+
+  <!-- 10 -->
+  <section id="s10"><div class="glass">
+    <div class="sec-head"><div class="num">10</div><div><h2>Inversión</h2><p>Un esquema simple: una incorporación única por hotel y un porcentaje solo cuando hay servicio completado.</p></div></div>
+    <div class="grid2">
+      <div class="mini" style="text-align:center"><div style="color:var(--muted);font-weight:700">Incorporación por hotel — pago único</div><div style="font-family:'Libre Baskerville',serif;font-size:2.4rem;margin:6px 0">$9,000 <span style="font-size:1rem">MXN</span></div><p>Por la incorporación de <strong>todos</strong> los conductores del hotel, sean 50 o 120. Sin mensualidad fija. Sin licencia por conductor.</p></div>
+      <div class="mini" style="text-align:center"><div style="color:var(--muted);font-weight:700">Por servicio completado</div><div style="font-family:'Libre Baskerville',serif;font-size:2.4rem;margin:6px 0">3%</div><p>Por cada servicio de transporte completado. Cubre operación, mantenimiento, soporte, actualizaciones y mejoras de la plataforma.</p></div>
+    </div>
+    <h3 style="font-family:Manrope,sans-serif;font-weight:800;margin:20px 0 8px">Costo por conductor, según el tamaño del hotel</h3>
+    <div><table>
+      <tr><th>Conductores por hotel</th><th>Incorporación</th><th>Por conductor</th></tr>
+      <tr><td>50 conductores</td><td>$9,000 MXN</td><td><strong>$180.00</strong></td></tr>
+      <tr><td>70 conductores</td><td>$9,000 MXN</td><td><strong>$128.57</strong></td></tr>
+      <tr><td>100 conductores</td><td>$9,000 MXN</td><td><strong>$90.00</strong></td></tr>
+      <tr><td>120 conductores (el hotel más grande)</td><td>$9,000 MXN</td><td><strong>$75.00</strong></td></tr>
+    </table></div>
+    <div class="demo-box">
+      <h3>Calculadora de la demo</h3>
+      <p>Mueva los controles para ver la incorporación total según el número de hoteles y el costo por conductor según el tamaño de cada hotel.</p>
+      <label style="font-weight:700;font-size:.92rem">Hoteles: <span id="hotelsVal">10</span></label>
+      <input type="range" id="hotelsRange" min="1" max="50" value="10">
+      <label style="font-weight:700;font-size:.92rem">Conductores por hotel: <span id="driversVal">100</span></label>
+      <input type="range" id="driversRange" min="50" max="120" value="100">
+      <div class="calc-out">
+        <div class="mini"><span style="color:var(--muted)">Incorporación total</span><b id="calcTotal">$90,000</b><span style="color:var(--muted)">MXN, pago único</span></div>
+        <div class="mini"><span style="color:var(--muted)">Costo por conductor</span><b id="calcPer">$90.00</b><span style="color:var(--muted)">MXN, una sola vez</span></div>
+        <div class="mini"><span style="color:var(--muted)">Mensualidad fija</span><b>$0</b><span style="color:var(--muted)">Solo 3% por servicio completado</span></div>
+      </div>
+    </div>
+    <h3 style="font-family:Manrope,sans-serif;font-weight:800;margin:20px 0 8px">Escala de incorporaciones</h3>
+    <div class="grid2">
+      <div class="mini"><p style="margin:0">5 hoteles → <strong>$45,000 MXN</strong><br>10 hoteles → <strong>$90,000 MXN</strong></p></div>
+      <div class="mini"><p style="margin:0">20 hoteles → <strong>$180,000 MXN</strong><br>50 hoteles → <strong>$450,000 MXN</strong></p></div>
+    </div>
+  </div></section>
+
+  <!-- 11 -->
+  <section id="s11"><div class="glass">
+    <div class="sec-head"><div class="num">11</div><div><h2>Propiedad y crecimiento</h2><p>Una relación clara desde el inicio: qué es de quién y cómo crece el sistema.</p></div></div>
+    <div class="grid2">
+      <div class="mini"><h3>Propiedad de la plataforma</h3><p>La plataforma, el código y la propiedad intelectual son de Esteban, la empresa desarrolladora. El hotel no compra el sistema: recibe el derecho de usarlo.</p></div>
+      <div class="mini"><h3>Licencia de uso por hotel</h3><p>Cada hotel cuenta con licencia de uso y un entorno independiente, con sus conductores, coordinadores, reservaciones y reportes propios.</p></div>
+    </div>
+    <div class="flow"><span>Cabeza central: la plataforma</span><i>→</i><span>Raíz: Camino Real Polanco</span><i>+</i><span>Raíz: cada nuevo hotel</span></div>
+    <p style="color:var(--muted);margin:0">El crecimiento no mezcla operaciones: cada hotel que se incorpora nace como una raíz independiente bajo la misma cabeza central, que controla el conjunto y distribuye las mejoras.</p>
+  </div></section>
+
+  <!-- 12 -->
+  <section id="s12"><div class="glass">
+    <div class="sec-head"><div class="num">12</div><div><h2>Etapas del piloto</h2><p>El piloto en Camino Real Polanco avanza por etapas, cada una construida sobre el propio modelo de la plataforma.</p></div></div>
+    <div class="timeline">
+      <div class="step"><div class="step-dot">1</div><div class="step-body"><h3>Incorporación del hotel</h3><p>Se activa el entorno independiente de Camino Real Polanco y se incorpora a la totalidad de sus conductores con el pago único de $9,000 MXN.</p></div></div>
+      <div class="step"><div class="step-dot">2</div><div class="step-body"><h3>Registro y wallet digital</h3><p>Cada conductor queda registrado con su foto, datos, vehículo, categoría, documentación y vigencias, y recibe su código QR personal.</p></div></div>
+      <div class="step"><div class="step-dot">3</div><div class="step-body"><h3>Operación diaria con las tres tablets</h3><p>Entra en marcha el registro por QR en el punto de transporte, la asignación inmediata con el portero y el control de reservaciones con concierge y coordinación.</p></div></div>
+      <div class="step"><div class="step-dot">4</div><div class="step-body"><h3>Reservaciones con IA supervisada</h3><p>Las solicitudes se centralizan y la IA apoya en lectura de vuelos, pasajeros y cambios, y en detección de duplicados. Todo cambio lo autoriza un coordinador.</p></div></div>
+      <div class="step"><div class="step-dot">5</div><div class="step-body"><h3>Evaluación y crecimiento</h3><p>Con la operación registrada del piloto, gerencia y coordinación evalúan resultados y se prepara la incorporación de nuevos hoteles, cada uno como raíz independiente.</p></div></div>
+    </div>
+  </div></section>
+
+  <!-- 13 -->
+  <section id="s13"><div class="glass">
+    <div class="sec-head"><div class="num">13</div><div><h2>Visión</h2><p>Hacia dónde apunta todo lo anterior.</p></div></div>
+    <p style="font-family:'Libre Baskerville',serif;font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;margin:0 0 16px">Que el transporte de cada hotel funcione con el mismo orden, la misma justicia en los turnos y la misma claridad para gerencia y conductores — en un hotel o en cincuenta.</p>
+    <div class="grid3">
+      <div class="mini"><h3>Para el huésped</h3><p>Un servicio de transporte puntual y organizado, a la altura de la experiencia del hotel.</p></div>
+      <div class="mini"><h3>Para el conductor</h3><p>Reglas iguales para todos, turnos respetados y su trabajo registrado y reconocido en el sistema.</p></div>
+      <div class="mini"><h3>Para el hotel</h3><p>Una operación visible, controlada y lista para crecer sin perder el orden del primer día.</p></div>
+    </div>
+    <div class="note" style="margin-top:16px">El primer paso es el piloto en <strong>Camino Real Polanco</strong>. Esta demo presenta el modelo completo: la operación, las reglas, la inversión y la visión, tal como se propone implementarlos.</div>
+    <div class="actions" style="margin-top:16px">
+      <button class="btn primary" id="btnBackTop" type="button">Volver al inicio de la presentación</button>
+    </div>
+  </div></section>
+
+  <footer>Plataforma digital de transporte hotelero · Piloto Camino Real Polanco · Presentación ejecutiva — demo</footer>
+</div>
+
+<script>
+(function(){
+  // El QR de la wallet va incrustado como SVG real y escaneable (CRP-PILOTO-CONDUCTOR-01).
+  var sections=[
+    ["s1","01 · Propuesta"],["s2","02 · Varios hoteles"],["s3","03 · En Camino Real"],["s4","04 · Dos listas"],
+    ["s5","05 · Transfers"],["s6","06 · Wallet digital"],["s7","07 · Conductores"],["s8","08 · Gerencia"],
+    ["s9","09 · Reservaciones e IA"],["s10","10 · Inversión"],["s11","11 · Propiedad"],["s12","12 · Piloto"],["s13","13 · Visión"]
+  ];
+  var nav=document.getElementById('navGrid');
+  sections.forEach(function(s){
+    var a=document.createElement('a');a.href='#'+s[0];a.textContent=s[1];a.dataset.target=s[0];nav.appendChild(a);
+  });
+  // progress + active nav
+  var links=nav.querySelectorAll('a');
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    document.getElementById('progress').style.width=(p*100)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.toggle('active',l.dataset.target===e.target.id)});
+      }
+    });
+  },{rootMargin:'-40% 0px -50% 0px'});
+  sections.forEach(function(s){var el=document.getElementById(s[0]);if(el)obs.observe(el)});
+
+  document.getElementById('btnTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  document.getElementById('btnBackTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  var present=false;
+  document.getElementById('btnPresent').addEventListener('click',function(){
+    present=!present;
+    this.textContent=present?'Salir de presentación':'Modo presentación';
+    document.querySelector('.nav').style.display=present?'none':'';
+    document.querySelector('.hero-stats').style.display=present?'none':'';
+    if(present){document.getElementById('s1').scrollIntoView({behavior:'smooth'});}
+  });
+
+  // Tablet tabs
+  function wireTabs(selector,attr){
+    document.querySelectorAll(selector).forEach(function(btn){
+      btn.addEventListener('click',function(){
+        document.querySelectorAll(selector).forEach(function(b){b.classList.remove('active')});
+        btn.classList.add('active');
+        var id=btn.getAttribute(attr);
+        document.querySelectorAll('#'+id).forEach(function(){});
+        // hide sibling panels in same section
+        var sec=btn.closest('section');
+        sec.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+        var panel=document.getElementById(id);
+        if(panel)panel.classList.add('active');
+      });
+    });
+  }
+  wireTabs('[data-tab]','data-tab');
+  wireTabs('[data-wtab]','data-wtab');
+
+  // Queue demo (Lista 1)
+  var pool=['Conductor 04','Conductor 05','Conductor 06','Conductor 07'];
+  var poolIdx=0;
+  var queue=[
+    {name:'Conductor 01',status:'Presente'},
+    {name:'Conductor 02',status:'Presente'},
+    {name:'Conductor 03',status:'Presente'}
+  ];
+  var absentDriver=null;
+  var qList=document.getElementById('queueList');
+  var qMsg=document.getElementById('queueMsg');
+  function renderQ(msg){
+    qList.innerHTML='';
+    if(!queue.length){var li=document.createElement('li');li.textContent='La lista está vacía.';qList.appendChild(li);}
+    queue.forEach(function(d,i){
+      var li=document.createElement('li');
+      var left=document.createElement('span');left.textContent=(i+1)+'. '+d.name;
+      var badge=document.createElement('span');badge.className='badge '+(d.status==='Ausente'?'grey':'gold');badge.textContent=d.status;
+      li.appendChild(left);li.appendChild(badge);qList.appendChild(li);
+    });
+    if(msg)qMsg.textContent=msg;
+  }
+  renderQ('Lista de presencia del día, en orden de llegada por QR.');
+  document.getElementById('btnArrive').addEventListener('click',function(){
+    if(poolIdx>=pool.length){qMsg.textContent='Ya llegaron todos los conductores de esta demo.';return;}
+    var d={name:pool[poolIdx],status:'Presente'};poolIdx++;
+    queue.push(d);renderQ(d.name+' escaneó su QR y entró al final de la lista, en la posición '+queue.length+'.');
+  });
+  document.getElementById('btnAbsent').addEventListener('click',function(){
+    var d=queue.find(function(x){return x.status==='Presente'});
+    if(!d){qMsg.textContent='No hay conductores presentes para marcar ausentes.';return;}
+    d.status='Ausente';absentDriver=d;renderQ(d.name+' se marcó ausente. Mientras esté ausente, no recibe asignación de servicios.');
+  });
+  document.getElementById('btnReturn').addEventListener('click',function(){
+    if(!absentDriver){qMsg.textContent='Ningún conductor está ausente en este momento.';return;}
+    var idx=queue.indexOf(absentDriver);if(idx>-1)queue.splice(idx,1);
+    absentDriver.status='Presente';queue.push(absentDriver);
+    var name=absentDriver.name;absentDriver=null;
+    renderQ(name+' regresó, escaneó su QR y entró de nuevo al final de la lista.');
+  });
+  document.getElementById('btnResetQ').addEventListener('click',function(){
+    poolIdx=0;absentDriver=null;
+    queue=[{name:'Conductor 01',status:'Presente'},{name:'Conductor 02',status:'Presente'},{name:'Conductor 03',status:'Presente'}];
+    renderQ('Demo reiniciada. Lista de presencia en orden de llegada por QR.');
+  });
+
+  // Transfer stepper
+  var tSteps=[
+    {t:'Paso 1 — El sistema identifica el grupo del día',x:'Al inicio del día, la plataforma reúne los transfers programados: vuelos, pasajeros, destinos y horarios registrados por concierge y coordinación.'},
+    {t:'Paso 2 — Alerta al siguiente conductor elegible',x:'Siguiendo el orden de turnos de la lista de asignación, el sistema envía la alerta del servicio al siguiente conductor elegible.'},
+    {t:'Paso 3 — El conductor acepta o rechaza',x:'El conductor confirma desde su teléfono. Si acepta, queda asignado al transfer y el servicio queda registrado a su nombre.'},
+    {t:'Paso 4 — Si no acepta o no responde, sigue el siguiente',x:'El sistema pasa al siguiente conductor elegible, sin detener la operación. Quien no tomó el servicio conserva su turno.'},
+    {t:'Paso 5 — Aviso a los demás conductores',x:'Todos los demás conductores reciben el aviso de quién tomó el servicio. La asignación es transparente para todo el grupo.'}
+  ];
+  var tIdx=0;
+  var tDots=document.getElementById('transferDots');
+  tSteps.forEach(function(_,i){
+    var b=document.createElement('button');b.type='button';b.textContent=(i+1);b.setAttribute('aria-label','Paso '+(i+1));
+    b.addEventListener('click',function(){tIdx=i;renderT()});tDots.appendChild(b);
+  });
+  function renderT(){
+    document.getElementById('transferTitle').textContent=tSteps[tIdx].t;
+    document.getElementById('transferText').textContent=tSteps[tIdx].x;
+    Array.prototype.forEach.call(tDots.children,function(b,i){b.classList.toggle('active',i===tIdx)});
+    document.getElementById('btnNextT').textContent=tIdx===tSteps.length-1?'Volver al paso 1':'Siguiente paso';
+  }
+  document.getElementById('btnNextT').addEventListener('click',function(){tIdx=(tIdx+1)%tSteps.length;renderT()});
+  document.getElementById('btnPrevT').addEventListener('click',function(){tIdx=(tIdx-1+tSteps.length)%tSteps.length;renderT()});
+  renderT();
+
+  // Calculator
+  var hr=document.getElementById('hotelsRange'),dr=document.getElementById('driversRange');
+  function calc(){
+    var h=parseInt(hr.value,10),d=parseInt(dr.value,10);
+    document.getElementById('hotelsVal').textContent=h;
+    document.getElementById('driversVal').textContent=d;
+    document.getElementById('calcTotal').textContent='$'+(h*9000).toLocaleString('es-MX');
+    document.getElementById('calcPer').textContent='$'+(9000/d).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  hr.addEventListener('input',calc);dr.addEventListener('input',calc);calc();
+})();
+</script>
+</body>
+</html>
